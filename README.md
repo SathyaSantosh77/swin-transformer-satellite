@@ -1,0 +1,56 @@
+# Swin Transformer — Satellite Image Classification
+
+Classifies satellite images into **45 land-use categories** with a Swin Transformer (Liu et al. 2021)
+implemented and trained **from scratch in PyTorch** — no pretrained weights.
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-Hugging%20Face%20Space-yellow)](https://huggingface.co/spaces/Sathya77/swin-transformer-satellite)
+[![Model](https://img.shields.io/badge/Model-Hugging%20Face-blue)](https://huggingface.co/Sathya77/swin-transformer-satellite)
+
+## Results
+
+| Property | Value |
+|---|---|
+| Dataset | NWPU-RESISC45 (45 classes) |
+| Test accuracy | 82% |
+| Input size | 224×224 |
+| Embed dim | 96 (4 stages) |
+| Training hardware | RTX 4050 6 GB, mixed precision, AdamW + cosine schedule |
+
+## What is implemented
+
+- Shifted-window multi-head self-attention with cyclic shift and attention masks
+- Relative position bias
+- 4-stage hierarchy with patch merging
+- Mixed-precision training loop to fit a 6 GB GPU
+
+## Repository
+
+| File | What it is |
+|---|---|
+| `Swin_Transformer.ipynb` | Model code and training on NWPU-RESISC45 |
+| `Swin_T_hf.ipynb` | Uploading the trained checkpoint to Hugging Face |
+| `app.py` | Gradio demo (the same app as the live Space) |
+| `samples/` | Example satellite images for the demo |
+
+## Run the demo locally
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+The trained weights (`swin_resisc45.pth`, 110 MB) are downloaded automatically from
+[the Hugging Face model repo](https://huggingface.co/Sathya77/swin-transformer-satellite) on first start.
+
+## Classes
+
+airplane, airport, baseball_diamond, basketball_court, beach, bridge, chaparral, church, circular_farmland, cloud,
+commercial_area, dense_residential, desert, forest, freeway, golf_course, ground_track_field, harbor,
+industrial_area, intersection, island, lake, meadow, medium_residential, mobile_home_park, mountain, overpass,
+palace, parking_lot, railway, railway_station, rectangular_farmland, river, roundabout, runway, sea_ice, ship,
+snowberg, sparse_residential, stadium, storage_tank, tennis_court, terrace, thermal_power_station, wetland
+
+## References
+
+- [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030) — Liu et al. 2021
+- NWPU-RESISC45 dataset — Cheng et al. 2017
