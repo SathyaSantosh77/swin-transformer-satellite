@@ -1,3 +1,8 @@
+"""Gradio demo: classify a satellite image into one of 45 NWPU-RESISC45 land-use classes.
+
+The Swin Transformer is defined in this file (shifted-window attention, relative position bias, patch merging);
+the trained checkpoint `swin_resisc45.pth` is downloaded from the Hugging Face Hub on first start.
+"""
 import torch
 import gradio as gr
 from torchvision import transforms
