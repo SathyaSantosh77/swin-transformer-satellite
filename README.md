@@ -8,6 +8,13 @@ implemented and trained **from scratch in PyTorch** — no pretrained weights.
 
 ## Results
 
+Example inputs from `samples/` (NWPU-RESISC45, 256×256):
+
+| airplane | church | intersection | ship |
+|---|---|---|---|
+| ![airplane](samples/airplane_062.jpg) | ![church](samples/church_031.jpg) | ![intersection](samples/intersection_033.jpg) | ![ship](samples/ship_036.jpg) |
+
+
 | Property | Value |
 |---|---|
 | Dataset | NWPU-RESISC45 (45 classes) |
