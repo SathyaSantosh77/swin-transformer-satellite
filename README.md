@@ -57,6 +57,13 @@ industrial_area, intersection, island, lake, meadow, medium_residential, mobile_
 palace, parking_lot, railway, railway_station, rectangular_farmland, river, roundabout, runway, sea_ice, ship,
 snowberg, sparse_residential, stadium, storage_tank, tennis_court, terrace, thermal_power_station, wetland
 
+## Limitations
+
+- Trained from scratch on NWPU-RESISC45 only (no ImageNet pretraining), so classes that look alike (for example
+  dense vs medium residential, or railway vs railway station) are the most common confusions.
+- Images are resized to 224×224; very small objects (storage tanks, ships) lose detail.
+- Next steps: pretraining or larger embed dims, stronger augmentation, and a per-class confusion matrix in the README.
+
 ## References
 
 - [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030) — Liu et al. 2021
