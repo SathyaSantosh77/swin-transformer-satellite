@@ -10,28 +10,14 @@ from huggingface_hub import hf_hub_download
 import torch.nn as nn
 import math
 
-from swin_satellite.model import SwinTransformer
+from swin_satellite.inference import load_model
 from swin_satellite.predict import classify
 
 
       
 
 
-MODEL_REPO = "Sathya77/swin-transformer-satellite"
-
-checkpoint = torch.load(
-    hf_hub_download(MODEL_REPO, "swin_resisc45.pth"),
-    map_location='cpu'
-)
-
-model = SwinTransformer(
-    embed_dim   = 96,
-    num_classes = checkpoint['num_classes']
-)
-model.load_state_dict(checkpoint['model_state_dict'])
-model.eval()
-
-classes = checkpoint['classes']
+model, classes = load_model()
 
 
 def predict(image):
