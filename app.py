@@ -3,19 +3,11 @@
 The Swin Transformer is defined in this file (shifted-window attention, relative position bias, patch merging);
 the trained checkpoint `swin_resisc45.pth` is downloaded from the Hugging Face Hub on first start.
 """
-import torch
+
 import gradio as gr
-from torchvision import transforms
-from huggingface_hub import hf_hub_download
-import torch.nn as nn
-import math
 
 from swin_satellite.inference import load_model
 from swin_satellite.predict import classify
-
-
-      
-
 
 model, classes = load_model()
 
@@ -28,7 +20,6 @@ def predict(image):
 
 #gradio for hugging_face
 
-import gradio as gr
 
 with gr.Blocks(theme=gr.themes.Soft(), title="Swin Transformer") as demo:
 
