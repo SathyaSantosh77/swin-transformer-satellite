@@ -11,6 +11,7 @@ import torch.nn as nn
 import math
 
 from swin_satellite.model import SwinTransformer
+from swin_satellite.predict import classify
 
 
       
@@ -33,25 +34,8 @@ model.eval()
 classes = checkpoint['classes']
 
 
-transform = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize([0.485, 0.456, 0.406],
-                         [0.229, 0.224, 0.225]),
-])
-
-
 def predict(image):
-    x = transform(image).unsqueeze(0)
-    with torch.no_grad():
-        out  = model(x)
-        prob = torch.softmax(out, dim=1)
-    top3_probs, top3_idx = prob.topk(3, dim=1)
-    return {
-        classes[top3_idx[0][i].item()]: float(top3_probs[0][i])
-        for i in range(3)
-    }
-
+    return classify(model, classes, image)
 
 
 #gradio for hugging_face

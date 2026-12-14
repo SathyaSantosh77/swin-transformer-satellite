@@ -1,0 +1,23 @@
+"""Preprocessing and top-k prediction for one image."""
+import torch
+from PIL import Image
+from torchvision import transforms
+
+IMAGE_SIZE = 224
+TOP_K = 3
+
+transform = transforms.Compose([
+    transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
+    transforms.ToTensor(),
+    transforms.Normalize([0.485, 0.456, 0.406],
+                         [0.229, 0.224, 0.225]),
+])
+
+
+@torch.no_grad()
+def classify(model, classes, image: Image.Image, k: int = TOP_K) -> dict:
+    """Return {class name: probability} for the k most likely classes."""
+    x = transform(image).unsqueeze(0)
+    prob = torch.softmax(model(x), dim=1)
+    top_probs, top_idx = prob.topk(k, dim=1)
+    return {classes[top_idx[0][i].item()]: float(top_probs[0][i]) for i in range(k)}
