@@ -35,6 +35,8 @@ classes = checkpoint['classes']
 
 
 def predict(image):
+    if image is None:
+        return None          # 'Classify' clicked with no image: show nothing instead of an error
     return classify(model, classes, image)
 
 
