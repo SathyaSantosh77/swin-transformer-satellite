@@ -4,7 +4,7 @@ from PIL import Image
 from torchvision import transforms
 
 IMAGE_SIZE = 224
-TOP_K = 3
+TOP_K = 5   # the demo's Label shows the 5 most likely classes
 
 transform = transforms.Compose([
     transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
