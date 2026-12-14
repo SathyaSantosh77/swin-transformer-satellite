@@ -46,6 +46,12 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Classify images from the command line:
+
+```bash
+python classify.py samples/            # or individual files
+```
+
 The trained weights (`swin_resisc45.pth`, 110 MB) are downloaded automatically from
 [the Hugging Face model repo](https://huggingface.co/Sathya77/swin-transformer-satellite) on first start.
 
