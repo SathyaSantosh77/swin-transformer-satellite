@@ -17,7 +17,7 @@ transform = transforms.Compose([
 @torch.no_grad()
 def classify(model, classes, image: Image.Image, k: int = TOP_K) -> dict:
     """Return {class name: probability} for the k most likely classes."""
-    x = transform(image).unsqueeze(0)
+    x = transform(image.convert("RGB")).unsqueeze(0)   # PNGs with alpha or grayscale images
     prob = torch.softmax(model(x), dim=1)
     top_probs, top_idx = prob.topk(k, dim=1)
     return {classes[top_idx[0][i].item()]: float(top_probs[0][i]) for i in range(k)}
