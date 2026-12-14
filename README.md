@@ -46,6 +46,13 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Or with Docker:
+
+```bash
+docker build -t swin-satellite .
+docker run -p 7860:7860 swin-satellite
+```
+
 Classify images from the command line:
 
 ```bash
