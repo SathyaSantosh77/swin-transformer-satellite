@@ -124,4 +124,5 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Swin Transformer") as demo:
     submit_btn.click(fn=predict, inputs=image_input, outputs=label_output)
     clear_btn.click(fn=lambda: (None, None), outputs=[image_input, label_output])
 
-demo.launch()
+if __name__ == "__main__":
+    demo.launch()
