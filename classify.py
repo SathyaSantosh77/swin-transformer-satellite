@@ -7,7 +7,7 @@ Usage:
 import argparse
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 from swin_satellite.inference import load_model
 from swin_satellite.predict import classify
@@ -22,14 +22,22 @@ def image_paths(args):
             yield p
 
 
-def main() -> None:
+def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+", help="image files or folders")
     parser.add_argument("-k", type=int, default=3, help="how many classes to show per image")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     model, classes = load_model()
     for path in image_paths(args.paths):
-        result = classify(model, classes, Image.open(path), k=args.k)
+        try:
+            with Image.open(path) as image:
+                result = classify(model, classes, image, k=args.k)
+        except FileNotFoundError:
+            print(f"{path.name}: file not found")
+            continue
+        except (UnidentifiedImageError, OSError):
+            print(f"{path.name}: not a readable image")
+            continue
         print(f"{path.name}: " + ", ".join(f"{name} {p:.1%}" for name, p in result.items()))
 
 
