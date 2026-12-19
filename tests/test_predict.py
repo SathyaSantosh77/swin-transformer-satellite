@@ -19,6 +19,10 @@ def test_top_k_is_sorted_and_named():
     assert all(x >= y for x, y in zip(result.values(), list(result.values())[1:]))
 
 
+def test_asking_for_more_classes_than_exist_returns_all():
+    assert len(classify(Fixed(), CLASSES, Image.new("RGB", (64, 64)), k=50)) == len(CLASSES)
+
+
 def test_rgba_and_grayscale_images_work():
     for mode in ("RGBA", "L"):
         assert len(classify(Fixed(), CLASSES, Image.new(mode, (64, 64)), k=2)) == 2
