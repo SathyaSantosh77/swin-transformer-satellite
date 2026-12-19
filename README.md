@@ -51,6 +51,7 @@ last epoch, not one picked for its score on them.
 |---|---|
 | `Swin_Transformer.ipynb` | Model code and training on NWPU-RESISC45 |
 | `Swin_T_hf.ipynb` | Uploading the trained checkpoint to Hugging Face |
+| `train.py` | The training recipe as a script |
 | `evaluate.py` | Per-class scores and confusions on the test split |
 | `classify.py` | Classify images from the command line |
 | `swin_satellite/` | The model, prediction and metrics code, with tests in `tests/` |
@@ -79,6 +80,15 @@ python classify.py samples/            # or individual files
 
 The trained weights (`swin_resisc45.pth`, 110 MB) are downloaded automatically from
 [the Hugging Face model repo](https://huggingface.co/Sathya77/swin-transformer-satellite) on first start.
+
+## Train it yourself
+
+```bash
+python train.py path/to/NWPU-RESISC45                  # 20 epochs, the notebook's recipe
+python evaluate.py path/to/NWPU-RESISC45               # per-class scores of the published checkpoint
+```
+
+The dataset folder needs one sub-folder per class. `--max-steps 5` checks the setup without a full run.
 
 ## Classes
 

@@ -11,22 +11,13 @@ import csv
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import DataLoader
 from torchvision import datasets
 
+from swin_satellite.data import split
 from swin_satellite.evaluation import confusion_matrix, per_class_report, top_confusions
 from swin_satellite.inference import load_model
 from swin_satellite.predict import transform
-
-SPLIT_SEED = 42
-TRAIN_FRACTION = 0.8
-
-
-def test_split(dataset):
-    """The 20% of the images that the notebook held out."""
-    train_size = int(TRAIN_FRACTION * len(dataset))
-    generator = torch.Generator().manual_seed(SPLIT_SEED)
-    return random_split(dataset, [train_size, len(dataset) - train_size], generator=generator)[1]
 
 
 def main() -> None:
@@ -43,7 +34,7 @@ def main() -> None:
         raise SystemExit("The class folders do not match the classes the model was trained on")
     labels, predictions = [], []
     with torch.no_grad():
-        for images, batch_labels in DataLoader(test_split(dataset), batch_size=args.batch_size):
+        for images, batch_labels in DataLoader(split(dataset)[1], batch_size=args.batch_size):
             predictions += model(images.to(args.device)).argmax(1).cpu().tolist()
             labels += batch_labels.tolist()
 

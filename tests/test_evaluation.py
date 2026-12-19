@@ -1,6 +1,6 @@
 import torch
 
-from evaluate import test_split as held_out_split
+from swin_satellite.data import split
 from swin_satellite.evaluation import confusion_matrix, per_class_report, top_confusions
 
 CLASSES = ["church", "palace", "ship"]
@@ -24,5 +24,6 @@ def test_confusions_are_sorted_and_leave_out_correct_answers():
 
 def test_the_split_is_the_same_every_time_and_holds_out_a_fifth():
     data = torch.utils.data.TensorDataset(torch.arange(100))
-    first, second = held_out_split(data), held_out_split(data)
-    assert first.indices == second.indices and len(first) == 20
+    (train, test), (_, again) = split(data), split(data)
+    assert test.indices == again.indices and len(test) == 20
+    assert not set(train.indices) & set(test.indices)
