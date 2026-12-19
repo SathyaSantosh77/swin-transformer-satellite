@@ -1,6 +1,6 @@
 """Gradio demo: classify a satellite image into one of 45 NWPU-RESISC45 land-use classes.
 
-The Swin Transformer is defined in this file (shifted-window attention, relative position bias, patch merging);
+The Swin Transformer is in swin_satellite/model.py (shifted-window attention, relative position bias, patch merging);
 the trained checkpoint `swin_resisc45.pth` is downloaded from the Hugging Face Hub on first start.
 """
 
@@ -25,7 +25,7 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Swin Transformer") as demo:
 
     gr.Markdown("""
     # 🛰️ Swin Transformer — Satellite Image Classification
-    Trained on NWPU-RESISC45 | 45 land use categories | 82% test accuracy
+    Trained on NWPU-RESISC45 | 45 land use categories | 81.2% test accuracy
     
     > Upload a satellite image or click an example below to classify it.
     """)
@@ -75,7 +75,7 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Swin Transformer") as demo:
     | Architecture | Swin Transformer (full 4 stages) |
     | Dataset | NWPU-RESISC45 |
     | Classes | 45 land use categories |
-    | Test Accuracy | 82% |
+    | Test Accuracy | 81.2% |
     | Framework | PyTorch |
     
     ### 📄 References
