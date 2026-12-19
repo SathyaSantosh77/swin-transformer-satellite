@@ -18,10 +18,25 @@ Example inputs from `samples/` (NWPU-RESISC45, 256×256):
 | Property | Value |
 |---|---|
 | Dataset | NWPU-RESISC45 (45 classes) |
-| Test accuracy | 82% |
+| Test accuracy | 81.2% on 6,300 held-out images |
 | Input size | 224×224 |
 | Embed dim | 96 (4 stages) |
 | Training hardware | RTX 4050 6 GB, mixed precision, AdamW + cosine schedule |
+
+### Per class
+
+Measured with `python evaluate.py path/to/NWPU-RESISC45`; all 45 classes are in
+[results/per_class.csv](results/per_class.csv) and the full matrix in [results/confusion.csv](results/confusion.csv).
+
+| Hardest classes | Recall | Most often confused with |
+|---|---|---|
+| palace | 47.7% | church (24 of 128 images) |
+| roundabout | 56.6% | intersection (14 of 152) |
+| church | 58.3% | palace (23 of 139) |
+| basketball_court | 64.4% | tennis_court (22 of 146) |
+
+The held-out images were also used to follow the accuracy during training, but the published checkpoint is simply the
+last epoch, not one picked for its score on them.
 
 ## What is implemented
 
@@ -36,6 +51,9 @@ Example inputs from `samples/` (NWPU-RESISC45, 256×256):
 |---|---|
 | `Swin_Transformer.ipynb` | Model code and training on NWPU-RESISC45 |
 | `Swin_T_hf.ipynb` | Uploading the trained checkpoint to Hugging Face |
+| `evaluate.py` | Per-class scores and confusions on the test split |
+| `classify.py` | Classify images from the command line |
+| `swin_satellite/` | The model, prediction and metrics code, with tests in `tests/` |
 | `app.py` | Gradio demo (the same app as the live Space) |
 | `samples/` | Example satellite images for the demo |
 
@@ -73,9 +91,9 @@ snowberg, sparse_residential, stadium, storage_tank, tennis_court, terrace, ther
 ## Limitations
 
 - Trained from scratch on NWPU-RESISC45 only (no ImageNet pretraining), so classes that look alike (for example
-  dense vs medium residential, or railway vs railway station) are the most common confusions.
+  palace vs church, or basketball vs tennis court) are the most common confusions.
 - Images are resized to 224×224; very small objects (storage tanks, ships) lose detail.
-- Next steps: pretraining or larger embed dims, stronger augmentation, and a per-class confusion matrix in the README.
+- Next steps: pretraining or larger embed dims, and stronger augmentation.
 
 ## References
 
