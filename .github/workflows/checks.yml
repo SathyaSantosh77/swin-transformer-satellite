@@ -7,17 +7,22 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]     # the oldest supported version and a current one
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Install (CPU-only PyTorch)
         run: |
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install pillow pytest ruff
+          pip install pillow numpy huggingface_hub pytest ruff
       - name: Lint
         run: ruff check .
+      - name: App and scripts compile
+        run: python -m py_compile *.py
       - name: Notebooks are valid JSON
         run: python -c "import json; [json.load(open(n, encoding='utf-8')) for n in ['Swin_Transformer.ipynb', 'Swin_T_hf.ipynb']]"
       - name: Unit tests (no weights downloaded)
