@@ -105,10 +105,9 @@ class SwinBlock(nn.Module):
       )
 
         H, W = res
-        if shift > 0:
-            self.mask = self.create_mask(H, W, win, shift)
-        else:
-            self.mask = None
+        # a buffer moves to the GPU with the model; persistent=False keeps it out of the saved checkpoint
+        mask = self.create_mask(H, W, win, shift) if shift > 0 else None
+        self.register_buffer("mask", mask, persistent=False)
     
     def create_mask(self, H, W, win, shift):
         img_mask = torch.zeros((1, H, W, 1))
@@ -138,7 +137,7 @@ class SwinBlock(nn.Module):
             
         win_x = window_partition(x, self.win).view(-1, self.win*self.win, C)
             
-        attn_out = self.attn(win_x, mask = self.mask.to(x.device) if self.mask is not None else None)
+        attn_out = self.attn(win_x, mask = self.mask)
             
         x = window_reverse(attn_out, self.win, H, W)
 
